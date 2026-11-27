@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Your Own Datum — rise from where you stand</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#E8E2D9;--paper:#F2EEE7;--ink:#3E4442;--mute:#6F7673;--sage:#9CA89B;--blue:#8499A6;--clay:#B79C8E;--mauve:#9A8D97;--line:rgba(62,68,66,.2);--veil:rgba(232,226,217,.9);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#252928;--paper:#2F3433;--ink:#EAE4DA;--mute:#A9AEA9;--line:rgba(234,228,218,.22);--veil:rgba(37,41,40,.9);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#252928;--paper:#2F3433;--ink:#EAE4DA;--mute:#A9AEA9;--line:rgba(234,228,218,.22);--veil:rgba(37,41,40,.9);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Hanken Grotesk",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:400;line-height:1.1;margin:0;letter-spacing:-.015em}
+p{margin:0 0 1em;max-width:60ch}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px;position:relative}
+.line{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.deco{position:absolute;color:var(--ink);opacity:.35;pointer-events:none}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,var(--veil) 0,var(--veil) 38%,transparent 82%)}
+.hero .wrap{width:100%}
+.kicker{font:italic 400 20px "Fraunces",serif;color:var(--mute);margin-bottom:18px}
+.hero h1{font-size:clamp(50px,9vw,112px);max-width:9ch}
+.hero .lead{font-size:clamp(18px,2.1vw,21px);margin:26px 0 34px;max-width:42ch}
+.btn{display:inline-block;font:500 16px "Hanken Grotesk",sans-serif;color:var(--bg);background:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:13px 28px;cursor:pointer;text-decoration:none;transition:background .25s,color .25s}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.link{background:none;border:0;color:var(--mute);font:inherit;text-decoration:underline;cursor:pointer;padding:8px 0}
+section{padding:104px 0}
+h2{font-size:clamp(34px,5vw,56px);margin-bottom:22px;max-width:17ch}
+.step{font:italic 400 19px "Fraunces",serif;color:var(--mute);margin-bottom:10px}
+.cols{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px;position:relative}
+.cap{font-size:15px;color:var(--mute);margin-top:10px}
+ol.how{padding:0;margin:22px 0 0;list-style:none;display:grid;gap:10px}
+ol.how li{display:flex;gap:14px;align-items:baseline}
+ol.how b{font:italic 400 22px "Fraunces",serif;color:var(--clay);min-width:22px}
+.small{font-size:14px;color:var(--mute)}
+/* quiz */
+.qtop{display:flex;align-items:center;gap:16px;color:var(--mute);font-size:15px}
+.prog{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--sage);transition:width .4s}
+.q{font:400 clamp(24px,3.4vw,34px)/1.25 "Fraunces",serif;max-width:26ch;margin:34px 0}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.scale button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:16px;padding:14px 4px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:background .2s,border-color .2s}
+.scale button:hover{background:var(--sage);border-color:var(--sage);color:#2f3533}
+.scale b{font:400 26px "Fraunces",serif}.scale span{font-size:12.5px;color:inherit;opacity:.8;text-align:center;line-height:1.25}
+.big{font:400 clamp(56px,10vw,96px)/1 "Fraunces",serif;margin:0}
+.rep h3{font-size:30px;margin:6px 0 6px}
+.row{display:grid;grid-template-columns:120px 1fr 74px;gap:14px;align-items:center;margin:12px 0;font-size:15.5px}
+.row em{font-style:normal;color:var(--mute);text-align:right;font-size:14px}
+.track{height:10px;border-radius:10px;background:var(--line);position:relative;overflow:hidden}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:10px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.track i.b{background:var(--line);filter:brightness(.8)} .track.two{height:16px}.track.two i.a{top:auto;height:8px;background:var(--clay)}.track.two i.b{height:8px;background:var(--sage);filter:none}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--mute);margin:14px 0 4px}.legend i{display:inline-block;width:14px;height:8px;border-radius:4px;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{font:400 14.5px "Hanken Grotesk",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 15px;cursor:pointer;transition:background .2s}
+.chip:hover,.chip.on{background:var(--sage);border-color:var(--sage);color:#2f3533}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.grid .wide{grid-column:1/-1}
+.card h3{font-size:26px;margin-bottom:8px}
+.badge{position:absolute;top:22px;right:24px;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 12px}
+.card.done .badge{background:var(--sage);border-color:var(--sage);color:#2f3533}
+.card.done .badge::before{content:"✓ "}
+canvas.map{width:100%;height:clamp(300px,50vw,500px);display:block;border-radius:14px;touch-action:none;cursor:grab}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.bar input,textarea{flex:1 1 200px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:11px 20px}
+.meter{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--mute);font-size:15px;margin-top:10px}
+.meter b{font:400 30px "Fraunces",serif;color:var(--ink)}
+.orb{width:120px;height:120px;border-radius:50%;margin:20px auto 12px;border:1px solid var(--ink);box-shadow:0 0 0 12px rgba(156,168,155,.25),0 0 0 26px rgba(132,153,166,.16);transition:transform 4s ease-in-out;background:rgba(156,168,155,.35)}
+.center{text-align:center}
+.out{margin-top:14px;padding:14px 18px;border-left:2px solid var(--clay);background:var(--bg);border-radius:0 12px 12px 0;font:400 19px/1.4 "Fraunces",serif}
+.sum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:22px}
+.sum div{border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:15px}
+.sum h4{font:italic 400 18px "Fraunces",serif;margin:0 0 6px;color:var(--mute)}
+.final{font:italic 400 clamp(22px,3vw,30px)/1.3 "Fraunces",serif;margin:30px 0 0;max-width:30ch}
+footer{padding:56px 0 72px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer strong{color:var(--ink);font-weight:500}
+@media (max-width:800px){.cols,.grid,.sum{grid-template-columns:1fr}.cols{gap:36px}section{padding:68px 0}.hero .veil{background:var(--veil);opacity:.82}.row{grid-template-columns:96px 1fr 60px}.scale span{font-size:11px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="compass" viewBox="0 0 100 100"><circle class="line" cx="50" cy="50" r="45"/><circle class="line" cx="50" cy="50" r="38"/><path class="line" d="M50 6 57 43 94 50 57 57 50 94 43 57 6 50 43 43Z"/><path class="line" d="M50 0v6M50 94v6M0 50h6M94 50h6"/></symbol>
+<symbol id="sprig" viewBox="0 0 100 100"><path class="line" d="M50 99C48 70 52 40 50 5"/><path class="line" d="M50 74C34 72 24 62 22 50 36 50 48 60 50 74ZM50 56C66 54 76 44 78 32 64 32 52 42 50 56ZM50 38C38 36 30 28 30 18 40 20 48 28 50 38Z"/></symbol>
+<symbol id="theo" viewBox="0 0 100 100"><path class="line" d="M50 58 28 97M50 58V97M50 58 72 97"/><rect class="line" x="38" y="32" width="24" height="26" rx="6"/><rect class="line" x="26" y="12" width="48" height="14" rx="7" transform="rotate(-14 50 19)"/><circle class="line" cx="72" cy="14" r="5"/></symbol>
+</defs></svg>
+
+<header class="hero">
+  <canvas id="heroMap" aria-hidden="true"></canvas><div class="veil"></div>
+  <svg class="deco" viewBox="0 0 100 100" style="right:6%;bottom:8%;width:150px" aria-hidden="true"><use href="#compass"/></svg>
+  <div class="wrap">
+    <p class="kicker">A self-confidence advocacy for everyone, drawn from geodetic engineering</p>
+    <h1>Rise from where you stand.</h1>
+    <p class="lead">Surveyors measure every height from a baseline called a datum. You can measure your confidence the same way: from your own ground, not from someone else’s peak.</p>
+    <a class="btn" href="#baseline">Begin with a baseline</a> &nbsp; <a class="btn ghost" href="#about">Why a datum?</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap cols">
+    <div>
+      <h2>A surveyor’s way of seeing yourself</h2>
+      <p>Geodetic engineering is the science of measuring the Earth: its shape, its positions and its heights. A hill is never “tall” on its own. Its elevation only means something against a fixed reference.</p>
+      <p>You don’t need to know anything about surveying to use this site. It’s a borrowed way of seeing, open to students, workers, parents, anyone who has ever compared their small hill to a stranger’s summit.</p>
+      <ol class="how"><li><b>1</b>Take a short baseline to see where you stand today.</li><li><b>2</b>Try four short practices, about ten minutes in all.</li><li><b>3</b>Survey again and see how your elevation has changed.</li></ol>
+      <p class="small" style="margin-top:20px">This is a tool for reflection, not a clinical test or a diagnosis.</p>
+    </div>
+    <figure style="margin:0">
+      <svg viewBox="0 0 420 260" style="width:100%;color:var(--ink)" role="img" aria-label="Two hills of different heights sharing one baseline">
+        <path d="M10 200C70 200 90 120 140 120S210 200 250 200 300 90 340 90 400 200 410 200V215H10Z" fill="rgba(156,168,155,.35)"/>
+        <path class="line" d="M10 200C70 200 90 120 140 120S210 200 250 200 300 90 340 90 400 200 410 200"/>
+        <path class="line" stroke-dasharray="3 6" d="M10 215H410M140 120V215M340 90V215"/>
+        <text x="148" y="170" font-family="Fraunces,serif" font-style="italic" font-size="17" fill="currentColor">yours</text>
+        <text x="348" y="150" font-family="Fraunces,serif" font-style="italic" font-size="17" fill="currentColor">theirs</text>
+        <text x="12" y="240" font-family="Hanken Grotesk,sans-serif" font-size="13" fill="currentColor" opacity=".7">the same ground, the same datum</text>
+      </svg>
+      <figcaption class="cap">Different heights, one baseline. Nothing here is a competition.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="baseline" style="padding-top:0">
+  <div class="wrap">
+    <p class="step">Step 1</p>
+    <h2>Where are you standing today?</h2>
+    <p>Eight statements. Answer honestly and quickly, there are no right answers. Your answers stay on this page.</p>
+    <div class="card">
+      <div id="quizPre"></div>
+      <div id="repPre" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section id="practice" style="padding-top:0">
+  <div class="wrap">
+    <p class="step">Step 2</p>
+    <h2>Four practices to steady your ground</h2>
+    <p>Do them in any order. <span id="count">0</span> of 4 completed.</p>
+    <div class="grid">
+      <div class="card wide" id="c-map">
+        <span class="badge">Done</span>
+        <h3>Map your strengths</h3>
+        <p>Name something you’re proud of, however small, and watch the land rise to meet it. Add at least three. You can also drag across the map to lift the ground yourself.</p>
+        <canvas id="labMap" class="map" role="img" aria-label="Contour map that rises as you add your strengths"></canvas>
+        <div class="bar"><input id="strength" type="text" maxlength="26" placeholder="I’m proud that I…" aria-label="Add a strength"><button class="btn" id="add">Add to my map</button><button class="btn ghost" id="reset">Clear</button></div>
+        <div class="chips" id="chips"></div>
+        <div class="meter"><span>Drag on the map to lift the ground.</span><span>Total relief <b id="relief">0 m</b></span></div>
+      </div>
+      <div class="card" id="c-reframe">
+        <span class="badge">Done</span>
+        <h3>Reframe the reading</h3>
+        <p>Pick a thought you’ve had lately, then choose the kinder, more accurate version that feels most true.</p>
+        <div class="chips" id="thoughts"></div>
+        <div id="options"></div>
+      </div>
+      <div class="card" id="c-breath">
+        <span class="badge">Done</span>
+        <h3>Steady the instrument</h3>
+        <p>A surveyor levels the instrument before every reading. Three slow breaths do the same for you.</p>
+        <div class="center"><div class="orb" id="orb"></div><p id="btxt" aria-live="polite" style="margin:0 auto 12px">Ready when you are.</p><button class="btn" id="bgo">Begin</button></div>
+      </div>
+      <div class="card wide" id="c-goal">
+        <span class="badge">Done</span>
+        <h3>Set your next benchmark</h3>
+        <p>A benchmark is a marker you can return to. Choose one small step that’s just past your comfort line.</p>
+        <div class="bar"><input id="goal" type="text" maxlength="70" placeholder="e.g. Ask one question in my next meeting" aria-label="Your next benchmark"></div>
+        <div class="chips" id="when"></div>
+        <button class="btn" id="setgoal">Set benchmark</button>
+        <div id="goalOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resurvey" style="padding-top:0">
+  <div class="wrap">
+    <p class="step">Step 3</p>
+    <h2>How high are you now?</h2>
+    <p>The same eight statements. Answer for how you feel right now, and then see your climb.</p>
+    <div class="card">
+      <div id="quizPost"></div>
+      <div id="repPost" hidden></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="position:relative">
+    <svg class="deco" viewBox="0 0 100 100" style="right:24px;top:-6px;width:70px" aria-hidden="true"><use href="#sprig"/></svg>
+    <p><strong>Your Own Datum</strong>, an advocacy for self-confidence and self-esteem, open to everyone and inspired by geodetic engineering.</p>
+    <p>Prepared by <strong>Wyatt Leo L. Ismael</strong>, BSGE 3.</p>
+    <p class="small">This site is for reflection and is not a substitute for professional care. If you’re struggling, please talk with someone you trust, a counselor, or a local support line.</p>
+  </div>
+</footer>
+
+<script>
+const PAL=["#DDD5C8","#D3CBBC","#C8CAB5","#B9C2AE","#A9B8AA","#9DB0AE","#94A9B3","#9FA6B8","#AEA6B5","#BDA7B0","#C6A9A2","#CDB3A0"];
+const DARK=matchMedia("(prefers-color-scheme: dark)").matches;
+const REDUCE=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SEG={1:[["l","b"]],2:[["b","r"]],3:[["l","r"]],4:[["t","r"]],5:[["t","l"],["b","r"]],6:[["t","b"]],7:[["t","l"]],8:[["t","l"]],9:[["t","b"]],10:[["t","r"],["l","b"]],11:[["t","r"]],12:[["l","r"]],13:[["b","r"]],14:[["l","b"]]};
+
+function Terrain(cv,o){
+  const cx=cv.getContext("2d");
+  let W,H,cs,cols,rows,t=0,dirty=true,vis=true,lift=null,v=null;
+  const peaks=o.peaks||[];
+  function size(){W=cv.width=cv.clientWidth;H=cv.height=cv.clientHeight;cs=Math.max(6,Math.round(W/(o.fill?100:90)));cols=Math.ceil(W/cs)+1;rows=Math.ceil(H/cs)+1;v=new Float32Array(cols*rows);lift=new Float32Array(cols*rows);dirty=true}
+  function hf(x,y){
+    const u=x/H,w=y/H;
+    let h=.55+.16*Math.sin(u*2.6+t)+.14*Math.sin(w*4.1-t*.7+1)+.09*Math.sin((u+w)*5.2+t*.5+2);
+    for(const p of peaks){const dx=(x/W-p.x)*W/H,dy=y/H-p.y*H/H;h+=p.a*Math.exp(-(dx*dx+dy*dy)/(2*p.s*p.s))}
+    return h}
+  function draw(){
+    let mn=9,mx=-9;
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=j*cols+i,h=hf(i*cs,j*cs)+lift[k];v[k]=h;if(h<mn)mn=h;if(h>mx)mx=h}
+    if(o.fill){for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){const b=Math.max(0,Math.min(11,Math.floor(v[j*cols+i]/.12)));cx.fillStyle=PAL[b];cx.fillRect(i*cs,j*cs,cs+1,cs+1)}
+      if(DARK){cx.fillStyle="rgba(28,31,31,.6)";cx.fillRect(0,0,W,H)}}
+    else cx.clearRect(0,0,W,H);
+    const step=.06;
+    cx.lineJoin="round";
+    for(let n=Math.ceil(mn/step);n*step<mx;n++){
+      const L=n*step;
+      cx.beginPath();
+      for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){
+        const a=v[j*cols+i],b=v[j*cols+i+1],c=v[(j+1)*cols+i+1],d=v[(j+1)*cols+i];
+        const idx=(a>L?8:0)|(b>L?4:0)|(c>L?2:0)|(d>L?1:0);
+        if(idx===0||idx===15)continue;
+        const E={t:()=>[i+(L-a)/(b-a),j],r:()=>[i+1,j+(L-b)/(c-b)],b:()=>[i+(L-d)/(c-d),j+1],l:()=>[i,j+(L-a)/(d-a)]};
+        for(const s of SEG[idx]){const p=E[s[0]](),q=E[s[1]]();cx.moveTo(p[0]*cs,p[1]*cs);cx.lineTo(q[0]*cs,q[1]*cs)}
+      }
+      const idxLine=n%5===0;
+      cx.strokeStyle=DARK?(idxLine?"rgba(241,230,222,.5)":"rgba(241,230,222,.22)"):(idxLine?"rgba(91,75,80,.5)":"rgba(91,75,80,.22)");
+      cx.lineWidth=idxLine?1.4:.8;cx.stroke();
+    }
+    if(o.labels)for(const p of peaks){
+      if(!p.label||p.a<p.to*.6)continue;
+      const px=p.x*W,py=p.y*H;
+      cx.font='500 13px "DM Sans",sans-serif';
+      const tw=cx.measureText(p.label).width+16,x0=Math.max(4,Math.min(W-tw-4,px-tw/2));
+      cx.fillStyle=DARK?"rgba(43,38,41,.92)":"rgba(251,245,239,.95)";
+      cx.beginPath();cx.roundRect(x0,py-34,tw,24,12);cx.fill();
+      cx.fillStyle=DARK?"#F1E6DE":"#5B4B50";cx.fillText(p.label,x0+8,py-17);
+      cx.beginPath();cx.moveTo(px,py-8);cx.lineTo(px-6,py+3);cx.lineTo(px+6,py+3);cx.closePath();cx.fill();
+    }
+  }
+  function frame(){
+    if(vis){
+      if(o.animate&&!REDUCE){t+=.0035;dirty=true}
+      for(const p of peaks)if(Math.abs(p.to-p.a)>.002){p.a+=(p.to-p.a)*.07;dirty=true}
+      if(dirty){draw();dirty=false}
+    }
+    requestAnimationFrame(frame)}
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)dirty=true}).observe(cv);
+  addEventListener("resize",size);size();frame();
+  return{peaks,dirty:()=>dirty=true,
+    bump(x,y){const ci=x/cs,cj=y/cs,R=9;for(let j=Math.max(0,Math.floor(cj-R));j<Math.min(rows,cj+R);j++)for(let i=Math.max(0,Math.floor(ci-R));i<Math.min(cols,ci+R);i++){const d=(i-ci)**2+(j-cj)**2;lift[j*cols+i]+=.012*Math.exp(-d/(R*R/2))}dirty=true},
+    clear(){peaks.length=0;lift.fill(0);dirty=true},
+    get W(){return W},get H(){return H}};
+}
+
+
+const $=s=>document.querySelector(s),frac=x=>x-Math.floor(x),wait=ms=>new Promise(r=>setTimeout(r,ms));
+Terrain($("#heroMap"),{fill:true,animate:true});
+
+const DIMS=["Voice","Resilience","Self-kindness","Self-trust"];
+const QS=[[0,"I feel comfortable sharing my ideas, even when others might disagree."],[1,"When something goes wrong, I believe I can handle it."],[2,"I can accept a compliment without brushing it off."],[1,"After a mistake, I bounce back without dwelling on it for days."],[2,"When I struggle, I talk to myself the way I would talk to a friend."],[0,"I feel I’m allowed to take up space in a room."],[3,"I trust my own judgment when I make decisions."],[3,"I can say no, or ask for help, without feeling guilty."]];
+const SC=["Not like me","Rarely","Sometimes","Often","Very like me"];
+const S={pre:null,post:null,goal:"",reframe:"",done:{}};
+function score(a){const d=[0,0,0,0];QS.forEach((q,i)=>d[q[0]]+=a[i]);const t=d.reduce((x,y)=>x+y,0);return{d,t,m:t*25}}
+function tier(t){const p=(t-8)/32;return p<.25?["Lowland","Wide, quiet ground with plenty of room to rise."]:p<.5?["Foothills","The slope has begun. You’re already climbing."]:p<.75?["Highlands","Solid footing and a good view. Keep going at your own pace."]:["Summit ridge","Strong, steady ground. Remember to share the view."]}
+function mark(id){if(S.done[id])return;S.done[id]=1;$("#c-"+id).classList.add("done");$("#count").textContent=Object.keys(S.done).length}
+
+function Quiz(root,done){
+  let i=0;const a=Array(QS.length).fill(0);
+  (function draw(){
+    root.innerHTML=`<div class="qtop"><span>${i+1} of ${QS.length}</span><div class="prog"><i style="width:${i/QS.length*100}%"></i></div></div><p class="q">${QS[i][1]}</p><div class="scale">${SC.map((s,k)=>`<button data-v="${k+1}"><b>${k+1}</b><span>${s}</span></button>`).join("")}</div>${i?'<button class="link" data-back>Back</button>':""}`;
+    root.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{a[i]=+b.dataset.v;i++;i<QS.length?draw():done(a.slice())});
+    const bk=root.querySelector("[data-back]");if(bk)bk.onclick=()=>{i--;draw()};
+  })();
+}
+const rows=sc=>DIMS.map((n,k)=>`<div class="row"><span>${n}</span><div class="track"><i style="width:0" data-w="${sc.d[k]*10}"></i></div><em>${sc.d[k]*100} m</em></div>`).join("");
+const grow=el=>setTimeout(()=>el.querySelectorAll("[data-w]").forEach(i=>i.style.width=i.dataset.w+"%"),60);
+const low=sc=>DIMS[sc.d.indexOf(Math.min(...sc.d))];
+
+function startPre(){
+  $("#repPre").hidden=true;$("#quizPre").hidden=false;
+  Quiz($("#quizPre"),a=>{
+    S.pre=score(a);const t=tier(S.pre.t),r=$("#repPre");
+    $("#quizPre").hidden=true;r.hidden=false;
+    r.innerHTML=`<div class="rep"><p class="small" style="margin:0">Your baseline elevation</p><p class="big">${S.pre.m} m</p><h3>${t[0]}</h3><p>${t[1]}</p>${rows(S.pre)}<p style="margin-top:20px">Your lowest ground is <b>${low(S.pre)}</b>, which makes it the best place to start climbing. The practices below are built for exactly that.</p><a class="btn" href="#practice">Continue to the practices</a> &nbsp; <button class="link" id="rePre">Retake</button></div>`;
+    grow(r);$("#rePre").onclick=startPre;
+  });
+}
+startPre();
+
+/* strengths map */
+const lab=Terrain($("#labMap"),{fill:true,labels:true,peaks:[]});
+const cvs=$("#labMap"),inp=$("#strength");
+function addS(txt){txt=txt.trim();if(!txt)return;if(lab.peaks.length>=12)lab.peaks.shift();const k=lab.peaks.length+1;
+  lab.peaks.push({x:.14+.72*frac(k*.618+.1),y:.3+.5*frac(k*.382+.3),a:0,to:.32+.25*Math.random(),s:.1+.04*Math.random(),label:txt});
+  $("#relief").textContent=Math.round(lab.peaks.reduce((s,p)=>s+p.to,0)*100)+" m";inp.value="";lab.dirty();if(lab.peaks.length>=3)mark("map")}
+$("#add").onclick=()=>addS(inp.value);inp.onkeydown=e=>{if(e.key==="Enter")addS(inp.value)};
+$("#reset").onclick=()=>{lab.clear();$("#relief").textContent="0 m"};
+["I keep showing up","I listen well","I finished something hard","I ask for help","I learn from mistakes","I make people feel at ease"].forEach(s=>{const b=document.createElement("button");b.className="chip";b.textContent=s;b.onclick=()=>addS(s);$("#chips").appendChild(b)});
+let down=0;const pos=e=>{const r=cvs.getBoundingClientRect();return[(e.clientX-r.left)*cvs.width/r.width,(e.clientY-r.top)*cvs.height/r.height]};
+cvs.onpointerdown=e=>{down=1;cvs.setPointerCapture(e.pointerId);lab.bump(...pos(e))};
+cvs.onpointermove=e=>{if(down)lab.bump(...pos(e))};cvs.onpointerup=cvs.onpointercancel=()=>down=0;
+
+/* reframe */
+const TH={"I’m not good enough.":["I’m still learning, and that’s allowed.","I’ve handled hard things before, and this is one more.","Good enough is a wide range, and I’m inside it more often than I admit."],"Everyone is ahead of me.":["Others stand on different terrain, with a different datum.","Their summit says nothing about my elevation.","I see their ridge line, not their climb."],"I’ll embarrass myself.":["Most people are busy thinking about themselves.","Being seen trying is part of getting better.","A wobble in public is survivable, and I’ve survived worse."],"I always mess up.":["One reading is not the whole map.","A mistake is data to adjust, not a verdict.","I get plenty right. I just don’t count those."]};
+Object.keys(TH).forEach(t=>{const b=document.createElement("button");b.className="chip";b.textContent=t;b.onclick=()=>{document.querySelectorAll("#thoughts .chip").forEach(c=>c.classList.toggle("on",c===b));
+  $("#options").innerHTML="<p class='small' style='margin:12px 0 4px'>Which feels most true?</p>"+TH[t].map((o,i)=>`<button class="chip" style="display:block;text-align:left;margin:6px 0;border-radius:16px" data-i="${i}">${o}</button>`).join("");
+  $("#options").querySelectorAll("[data-i]").forEach(x=>x.onclick=()=>{S.reframe=x.textContent;$("#options").innerHTML=`<div class="out">${S.reframe}</div><p class="small" style="margin-top:10px">Saved as a benchmark. Say it out loud once.</p>`;mark("reframe")})};$("#thoughts").appendChild(b)});
+
+/* breathing */
+let br=0;$("#bgo").onclick=async()=>{if(br)return;br=1;const c=$("#orb"),t=$("#btxt");
+  for(let n=1;n<=3;n++){t.textContent="Breathe in…";c.style.transitionDuration="4s";c.style.transform="scale(1.35)";await wait(4000);t.textContent="Hold…";await wait(2000);t.textContent="Breathe out…";c.style.transitionDuration="6s";c.style.transform="scale(1)";await wait(6000);t.textContent=`Breath ${n} of 3 done`;await wait(500)}
+  t.textContent="Instrument steady. You’re ready.";br=0;mark("breath")};
+
+/* benchmark */
+let when="this week";["today","this week","this month"].forEach(w=>{const b=document.createElement("button");b.className="chip"+(w===when?" on":"");b.textContent=w;b.onclick=()=>{when=w;document.querySelectorAll("#when .chip").forEach(c=>c.classList.toggle("on",c===b))};$("#when").appendChild(b)});
+$("#setgoal").onclick=()=>{const v=$("#goal").value.trim();if(!v)return;S.goal=`${v} (${when})`;$("#goalOut").innerHTML=`<div class="out">${S.goal}</div><p class="small" style="margin-top:10px">Benchmark set. Come back and mark it when you’ve reached it.</p>`;mark("goal")};
+
+/* re-survey */
+const PX=[[.18,.62],[.4,.46],[.62,.64],[.84,.44]];
+const R=["You don’t need a summit to be worth mapping.","Small intervals still change the terrain.","A mistake is a reading to adjust, not a verdict.","You belong on the map exactly where you are."];
+function startPost(){
+  $("#repPost").hidden=true;$("#quizPost").hidden=false;
+  Quiz($("#quizPost"),a=>{
+    S.post=score(a);const A=S.post,B=S.pre,r=$("#repPost");$("#quizPost").hidden=true;r.hidden=false;
+    const d=B?A.m-B.m:0,t=tier(A.t);
+    const head=!B?"Your elevation now":d>0?`You rose ${d} m`:d===0?"You held steady":`${-d} m lower this time`;
+    const msg=!B?"Take the baseline in Step 1 so you can see how far you’ve climbed.":d>0?"The ground you stand on is yours, and you just moved it. Notice what changed, and keep the practices that helped.":d===0?"Steady ground is its own kind of progress. Repeating the practices can lift it further.":"That’s okay. This is a snapshot, and moods shift by the hour. Try the practices again at a calmer moment.";
+    const cmp=DIMS.map((n,k)=>`<div class="row"><span>${n}</span><div class="track two"><i class="a" style="width:0" data-w="${B?B.d[k]*10:0}"></i><i class="b" style="width:0;top:8px" data-w="${A.d[k]*10}"></i></div><em>${B?(A.d[k]-B.d[k]>=0?"+":"")+(A.d[k]-B.d[k])*100:A.d[k]*100} m</em></div>`).join("");
+    const st=lab.peaks.map(p=>p.label);
+    r.innerHTML=`<div class="rep"><p class="small" style="margin:0">Your elevation now</p><p class="big">${A.m} m</p><h3>${head} · ${t[0]}</h3><p>${msg}</p>
+    ${B?`<div class="legend"><span><i style="background:var(--clay)"></i>Baseline ${B.m} m</span><span><i style="background:var(--sage)"></i>Now ${A.m} m</span></div>`:""}${cmp}
+    <canvas class="map" id="cmpMap" style="margin-top:18px;height:clamp(240px,38vw,380px)" role="img" aria-label="Terrain map of your four dimensions"></canvas>
+    <div class="sum"><div><h4>Strengths you mapped</h4>${st.length?st.join(", "):"None yet. The first practice is a good place to start."}</div><div><h4>Your reframe</h4>${S.reframe||"None chosen yet."}</div><div><h4>Your next benchmark</h4>${S.goal||"None set yet."}</div></div>
+    <p class="final">${R[Math.floor(Math.random()*R.length)]}</p>
+    <p style="margin-top:20px"><button class="btn ghost" id="rePost">Survey again</button></p></div>`;
+    grow(r);$("#rePost").onclick=startPost;
+    const m=Terrain($("#cmpMap"),{fill:true,labels:true,peaks:[]});
+    const h=sc=>.12+.55*(sc-2)/8;
+    DIMS.forEach((n,k)=>m.peaks.push({x:PX[k][0],y:PX[k][1],a:B?h(B.d[k]):0,to:B?h(B.d[k]):0,s:.13,label:n}));
+    setTimeout(()=>{DIMS.forEach((n,k)=>m.peaks[k].to=h(A.d[k]));m.dirty()},900);
+  });
+}
+startPost();
+</script>
+</body></html>
